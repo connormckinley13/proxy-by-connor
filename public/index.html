@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini Search Proxy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      padding: 40px;
+    }
+    input {
+      padding: 10px;
+      width: 300px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 12px;
+      background: #1e1e1e;
+      border-radius: 6px;
+    }
+    a { color: #6ab0ff; }
+  </style>
+</head>
+<body>
+  <h1>Search Wikipedia</h1>
+
+  <input id="q" placeholder="Type something..." />
+  <button onclick="search()">Search</button>
+
+  <div id="results"></div>
+
+  <script>
+    async function search() {
+      const q = document.getElementById("q").value;
+      const res = await fetch(`/search?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+
+      data.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "result";
+        div.innerHTML = `
+          <h3>${item.title}</h3>
+          <p>${item.snippet}...</p>
+          <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(item.title)}" target="_blank">
+            Open Wikipedia
+          </a>
+        `;
+        results.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
